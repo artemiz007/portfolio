@@ -9,6 +9,14 @@ import { site } from '@/lib/site'
 // host, for example https://gokulnandakumar.com, so link previews resolve.
 export const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000')
 
+// A plain PNG in /public, so any static host can serve it.
+const shareImage = {
+  url: '/og.png',
+  width: 1200,
+  height: 630,
+  alt: 'Gokul Nandakumar — design for work that happens standing up. Designer and engineer in Dubai.',
+}
+
 export const metadata: Metadata = {
   metadataBase,
   title: {
@@ -39,11 +47,13 @@ export const metadata: Metadata = {
       'Designer and engineer in Dubai. Brand systems, product interfaces and responsive web builds. Selected work: StockPilot AI, store inventory management.',
     siteName: site.name,
     locale: 'en_AE',
+    images: [shareImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${site.name} — Brand systems, product interfaces, web builds`,
     description: 'Designer and engineer in Dubai. Selected work: StockPilot AI, store inventory management.',
+    images: [shareImage.url],
   },
 }
 

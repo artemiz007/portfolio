@@ -14,19 +14,32 @@ bun run build
 bun run typecheck
 ```
 
+## Deploy
+
+Live at <https://artemiz007.github.io/portfolio/>, built by GitHub Pages from
+`.github/workflows/deploy.yml` on every push to `main`.
+
+The workflow sets three variables that turn the normal build into a static
+export for a sub-path host:
+
+- `NEXT_STATIC_EXPORT=1` — asks `next.config.ts` for `output: 'export'`.
+- `NEXT_PUBLIC_BASE_PATH=/portfolio` — every asset URL is prefixed, and the
+  workflow copies `out/` one level down so those URLs resolve.
+- `NEXT_PUBLIC_SITE_URL` — the absolute base for the share image.
+
+Nothing else in the repo assumes a host. To move to a root domain (Vercel,
+Cloudflare, a custom domain) drop the two export variables and build as usual.
+
 ## Where things live
 
 - `lib/site.ts` — every word and every data list: identity, the three case-study
   lenses, principles, method, the closing ledger, form options. Edit copy here,
   not in components.
 - `app/layout.tsx` — metadata, JSON-LD, fonts, the one inline script that marks
-  `prefers-reduced-motion` before first paint. Set `NEXT_PUBLIC_SITE_URL` on the
-  host so `metadataBase` can turn the share image into an absolute URL.
-- `app/opengraph-image.tsx` — the 1200×630 link preview, drawn at build time.
-  It reads the headline from `lib/site.ts`, so the picture follows the copy.
-  `assets/*.ttf` are static instances of Bricolage Grotesque and Inter, taken
-  from the Google Fonts repo, because the drawing library cannot read variable
-  fonts.
+  `prefers-reduced-motion` before first paint, and `metadataBase`, which turns
+  the share image into an absolute URL.
+- `public/og.png` — the 1200×630 share image. It is a plain file, so any host can
+  serve it; re-export it if the headline changes.
 - `app/globals.css` — the three stone planes, the type ramp, the hairlines, and
   the whole motion budget.
 - `components/` — `Header` + `ScrollProgress` (client), `Hero` (server),
@@ -46,7 +59,8 @@ Three planes, one hairline each:
 - card `#f4f2ec` — elevated matte cards (`.card`, a lit top edge and soft shadow)
 
 One accent, `#c9f73a`, is allowed on active states, telemetry dots and the
-restock cue. Status colours are never used for decoration.
+restock cue. Status colours are never used for decoration. Every text pair clears
+4.5:1; the tightest is 4.64:1 (`faint` on tray).
 
 ## Motion budget
 

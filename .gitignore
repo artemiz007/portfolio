@@ -12,3 +12,6 @@ tsconfig.tsbuildinfo
 
 # Local review screenshots
 shots*/
+
+# Static export output
+out/
