@@ -5,7 +5,12 @@ import './globals.css'
 
 import { site } from '@/lib/site'
 
+// Absolute URLs for social images need a base. Set NEXT_PUBLIC_SITE_URL on the
+// host, for example https://gokulnandakumar.com, so link previews resolve.
+export const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000')
+
 export const metadata: Metadata = {
+  metadataBase,
   title: {
     default: `${site.name} — Brand, product and web`,
     template: `%s — ${site.name}`,

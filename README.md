@@ -18,7 +18,13 @@ bun run typecheck
 - `lib/site.ts` — every word and every data list: identity, the three case-study
   lenses, principles, method, form options. Edit copy here, not in components.
 - `app/layout.tsx` — metadata, JSON-LD, fonts, the one inline script that marks
-  `prefers-reduced-motion` before first paint.
+  `prefers-reduced-motion` before first paint. Set `NEXT_PUBLIC_SITE_URL` on the
+  host so `metadataBase` can turn the share image into an absolute URL.
+- `app/opengraph-image.tsx` — the 1200×630 link preview, drawn at build time.
+  It reads the headline from `lib/site.ts`, so the picture follows the copy.
+  `assets/*.ttf` are static instances of Bricolage Grotesque and Inter, taken
+  from the Google Fonts repo, because the drawing library cannot read variable
+  fonts.
 - `app/globals.css` — design tokens (colour, fluid type, radius, motion
   curves), base styles, and the reveal rules.
 - `components/` — `Header` (clock), `Hero`, `Flagship` (tabs + specimens),
