@@ -26,26 +26,19 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # A static export, served from the /portfolio sub-path of the user site.
+      # A static export whose asset URLs carry the /portfolio prefix. A project
+      # site already serves the artifact under that path, so out/ is the root.
       - run: bun run build
         env:
           NEXT_STATIC_EXPORT: '1'
           NEXT_PUBLIC_BASE_PATH: /portfolio
           NEXT_PUBLIC_SITE_URL: https://artemiz007.github.io/portfolio
 
-      # The export writes to out/ with absolute /portfolio/... asset URLs,
-      # so the files have to sit one level down in the artifact.
-      - name: Nest the export under /portfolio
-        run: |
-          mkdir -p site/portfolio
-          cp -r out/. site/portfolio/
-          printf '<!doctype html><meta charset="utf-8"><title>Gokul Nandakumar</title><meta http-equiv="refresh" content="0; url=/portfolio/"><link rel="canonical" href="https://artemiz007.github.io/portfolio/">' > site/index.html
-
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: out
 
   deploy:
     needs: build
