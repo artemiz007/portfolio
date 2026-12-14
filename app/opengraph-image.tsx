@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { site, flagship } from '@/lib/site'
 
 export const alt =
-  'Gokul Nandakumar — brands, products and websites worth looking at. Designer and engineer in Dubai.'
+  'Gokul Nandakumar — design for work that happens standing up. Designer and engineer in Dubai.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -98,7 +98,7 @@ export default async function Image() {
               marginBottom: 26,
             }}
           >
-            Design and web engineering, from the first sketch to the last deploy.
+            Brand systems, product interfaces and responsive web builds. Dubai.
           </div>
 
           <div style={{ display: 'flex', border: '1px solid #d7d3c7', borderRadius: 12 }}>

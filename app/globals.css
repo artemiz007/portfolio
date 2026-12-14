@@ -5,34 +5,43 @@
   --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-paper: #eeece4;
-  --color-paper-2: #e6e3d9;
+  /* Three stone planes: the outer canvas, a recessed tray, an elevated card. */
+  --color-canvas: #eeece4;
+  --color-tray: #e6e3d9;
+  --color-card: #f4f2ec;
+
   --color-ink: #14150f;
   --color-ink-2: #2b2d24;
-  --color-line: #d7d3c7;
-  --color-line-strong: #b8b3a5;
-  --color-muted: #5d6055;
-  --color-faint: #8b8d81;
+  --color-line: #d5d1c4;
+  --color-line-strong: #b3ae9f;
+
+  /* Both greys clear 4.5:1 on canvas and on tray. */
+  --color-muted: #4f5247;
+  --color-faint: #626558;
+
   --color-signal: #c9f73a;
   --color-signal-ink: #10140a;
   --color-healthy: #2b6a4a;
   --color-low: #8f5a12;
   --color-expiry: #8a2f2b;
 
+  --color-healthy-wash: #e2ebe5;
+  --color-low-wash: #f0e6d5;
+  --color-expiry-wash: #f1e1df;
+
   --radius-control: 10px;
   --radius-panel: 16px;
 
-  /* Two curves only: one for entrances, one for state changes. */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-state: cubic-bezier(0.4, 0, 0.2, 1);
+  /* One easing curve for every move on the page. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* One fluid size per role. Body copy never drops below 15px. */
-  --text-display: clamp(2rem, 6.8vw, 4.9rem);
-  --text-display--line-height: 0.94;
-  --text-display--letter-spacing: -0.035em;
-  --text-headline: clamp(1.7rem, 4vw, 2.9rem);
+  --text-display: clamp(2.1rem, 7.2vw, 5.1rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.038em;
+  --text-headline: clamp(1.75rem, 4vw, 2.9rem);
   --text-headline--line-height: 1.02;
-  --text-headline--letter-spacing: -0.03em;
+  --text-headline--letter-spacing: -0.032em;
   --text-title: clamp(1.05rem, 1.8vw, 1.3rem);
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.02em;
@@ -44,13 +53,13 @@
     border-color: var(--color-line);
   }
   html {
-    background: var(--color-paper);
+    background: var(--color-canvas);
     color-scheme: light;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--color-paper);
+    background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
@@ -58,7 +67,7 @@
     letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    /* A guard only. No element here needs the extra width. */
+    /* A guard only. Nothing here needs the extra width. */
     overflow-x: clip;
   }
   h1,
@@ -71,6 +80,11 @@
   }
   p {
     text-wrap: pretty;
+  }
+  /* Every count, date and readout keeps one width. */
+  .tnum,
+  .tnum * {
+    font-variant-numeric: tabular-nums;
   }
   button,
   input,
@@ -132,11 +146,37 @@
     line-height: 0.95;
   }
 
+  .hairline {
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  /* Recessed instrument tray: sits below the canvas. */
+  .tray {
+    background: var(--color-tray);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    box-shadow:
+      inset 0 1px 2px rgb(20 21 15 / 0.055),
+      inset 0 -1px 0 rgb(255 255 255 / 0.45);
+  }
+
+  /* Elevated matte card: sits above the canvas, with a lit top edge. */
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.75),
+      0 1px 2px rgb(20 21 15 / 0.04),
+      0 18px 34px -30px rgb(20 21 15 / 0.55);
+  }
+
   /* Faint blueprint grid behind a frame surface. */
   .grid-paper {
     background-image:
-      linear-gradient(to right, rgba(20, 21, 15, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(20, 21, 15, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgb(20 21 15 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(20 21 15 / 0.05) 1px, transparent 1px);
     background-size: 28px 28px;
     background-position: center;
   }
@@ -147,7 +187,7 @@
     background-repeat: no-repeat;
     background-size: 0% 1px;
     background-position: 0 100%;
-    transition: background-size 320ms var(--ease-out);
+    transition: background-size 320ms var(--ease);
   }
   @media (hover: hover) and (pointer: fine) {
     .link-draw:hover {
@@ -158,10 +198,10 @@
   /* Press feedback for touch and pointer alike. */
   .press {
     transition:
-      color 180ms var(--ease-out),
-      background-color 180ms var(--ease-out),
-      border-color 180ms var(--ease-out),
-      transform 120ms var(--ease-out);
+      color 180ms var(--ease),
+      background-color 180ms var(--ease),
+      border-color 180ms var(--ease),
+      transform 120ms var(--ease);
   }
   .press:active {
     transform: translateY(1px) scale(0.995);
@@ -175,12 +215,23 @@
     display: none;
   }
 
+  /* A horizontal strip that scrolls says so: the right edge fades. */
+  .edge-fade {
+    mask-image: linear-gradient(to right, #000 0, #000 88%, transparent 100%);
+  }
+  @media (min-width: 1024px) {
+    .edge-fade {
+      mask-image: none;
+    }
+  }
+
   /* ------------------------------------------------------------------ */
   /* Motion                                                              */
   /*                                                                     */
-  /* Every rule below needs `html.motion-ok`, which the inline script in  */
+  /* Everything below needs `html.motion-ok`, which the inline script in  */
   /* the layout sets before first paint and only when the reader allows   */
   /* motion. Without it the page is complete and completely still.       */
+  /* Only `transform` and `opacity` move.                                */
   /* ------------------------------------------------------------------ */
 
   .rise-line,
@@ -188,47 +239,48 @@
     display: block;
   }
 
+  /* Hero: one pass, 420ms, staggered 60ms. Whole reveal under 600ms. */
   html.motion-ok .rise-line {
     opacity: 0;
-    transform: translate3d(0, 110%, 0);
-    animation: rise-line 900ms var(--ease-out) var(--rise-delay, 0ms) both;
+    transform: translate3d(0, 108%, 0);
+    animation: rise-line 400ms var(--ease) var(--rise-delay, 0ms) both;
   }
 
   html.motion-ok .settle {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
-    animation: settle 760ms var(--ease-out) var(--settle-delay, 0ms) both;
+    transform: translate3d(0, 10px, 0);
+    animation: settle 380ms var(--ease) var(--settle-delay, 0ms) both;
   }
 
-  /* Re-keyed panels replay this, so a tab swap reads as a change. */
+  /* Re-keyed panels replay this, so a swap reads as a change. */
   html.motion-ok .lens-in {
-    animation: lens-in 420ms var(--ease-out) both;
+    animation: lens-in 380ms var(--ease) both;
   }
 
   html.motion-ok .drawer-in {
-    animation: drawer-in 240ms var(--ease-out) both;
+    animation: drawer-in 240ms var(--ease) both;
   }
 
   html.motion-ok .drawer-in nav > a {
-    animation: drawer-row 340ms var(--ease-out) both;
+    animation: drawer-row 320ms var(--ease) both;
   }
   html.motion-ok .drawer-in nav > a:nth-child(2) {
-    animation-delay: 40ms;
+    animation-delay: 35ms;
   }
   html.motion-ok .drawer-in nav > a:nth-child(3) {
-    animation-delay: 80ms;
+    animation-delay: 70ms;
   }
   html.motion-ok .drawer-in nav > a:nth-child(4) {
-    animation-delay: 120ms;
+    animation-delay: 105ms;
   }
 
   /* Sections lift once when they first enter the viewport. */
   html.motion-ok [data-reveal] {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 16px, 0);
     transition:
-      opacity 640ms var(--ease-out) var(--reveal-delay, 0ms),
-      transform 640ms var(--ease-out) var(--reveal-delay, 0ms);
+      opacity 620ms var(--ease) var(--reveal-delay, 0ms),
+      transform 620ms var(--ease) var(--reveal-delay, 0ms);
   }
   html.motion-ok [data-reveal].is-in {
     opacity: 1;
@@ -239,7 +291,7 @@
 @keyframes rise-line {
   from {
     opacity: 0;
-    transform: translate3d(0, 110%, 0);
+    transform: translate3d(0, 108%, 0);
   }
   to {
     opacity: 1;
@@ -250,7 +302,7 @@
 @keyframes settle {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -261,7 +313,7 @@
 @keyframes lens-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.995);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;

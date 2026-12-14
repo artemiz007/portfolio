@@ -12,11 +12,11 @@ export const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: `${site.name} — Brand, product and web`,
+    default: `${site.name} — Brand systems, product interfaces, web builds`,
     template: `%s — ${site.name}`,
   },
   description:
-    'Gokul Nandakumar designs and builds brands, products and websites in Dubai. Flagship work: StockPilot AI, store inventory management software.',
+    'Gokul Nandakumar is a designer and engineer in Dubai. Brand systems, product interfaces and responsive web builds, shaped by daily work with physical perishable stock. Selected work: StockPilot AI, store inventory management.',
   applicationName: site.name,
   authors: [{ name: site.name }],
   creator: site.name,
@@ -24,7 +24,9 @@ export const metadata: Metadata = {
     'Gokul Nandakumar',
     'product designer Dubai',
     'web engineer Dubai',
-    'brand identity',
+    'brand systems',
+    'product UX UI',
+    'responsive web build',
     'StockPilot AI',
     'store inventory management',
   ],
@@ -32,16 +34,16 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
-    title: `${site.name} — Brand, product and web`,
+    title: `${site.name} — Brand systems, product interfaces, web builds`,
     description:
-      'Brands, products and websites worth looking at. Based in Dubai. Flagship work: StockPilot AI, store inventory management.',
+      'Designer and engineer in Dubai. Brand systems, product interfaces and responsive web builds. Selected work: StockPilot AI, store inventory management.',
     siteName: site.name,
     locale: 'en_AE',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${site.name} — Brand, product and web`,
-    description: 'Brands, products and websites worth looking at. Dubai. Flagship: StockPilot AI.',
+    title: `${site.name} — Brand systems, product interfaces, web builds`,
+    description: 'Designer and engineer in Dubai. Selected work: StockPilot AI, store inventory management.',
   },
 }
 
@@ -55,6 +57,8 @@ const personSchema = {
   '@type': 'Person',
   name: site.name,
   jobTitle: 'Designer and engineer',
+  description:
+    'Brand systems, product interfaces and responsive web builds. Dubai. Selected work: StockPilot AI.',
   email: `mailto:${site.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
   knowsAbout: ['Brand identity', 'Product design', 'Interface systems', 'Web engineering'],

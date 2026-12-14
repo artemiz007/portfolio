@@ -9,3 +9,6 @@ dist
 next-env.d.ts
 .next/
 tsconfig.tsbuildinfo
+
+# Local review screenshots
+shots*/
