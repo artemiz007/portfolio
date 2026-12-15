@@ -261,7 +261,7 @@ export function StockLab() {
                   ))}
                 </dl>
 
-                <p className="tnum mt-2 text-[11.5px] text-faint">{moved} units moved today</p>
+                <p className="tnum mt-2 text-[11.5px] text-faint">{Math.abs(moved)} units moved today</p>
                 <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">{spec.summary}</p>
                 <p className="mt-1.5 text-[12.5px] leading-relaxed text-faint">{spec.note}</p>
 

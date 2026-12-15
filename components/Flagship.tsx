@@ -9,7 +9,7 @@ export function Flagship() {
   const [active, setActive] = useState(0)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const list = useRef<HTMLDivElement | null>(null)
-  const base = useRef({ w: 0, h: 0 })
+  const base = useRef({ w: 0, h: 0, wide: false })
   const [pill, setPill] = useState({ x: 0, y: 0, sx: 1, sy: 1, w: 0, h: 0, ready: false })
   const lens = lenses[active]
 
@@ -19,7 +19,12 @@ export function Flagship() {
     const measure = () => {
       const button = tabs.current[active]
       if (!button) return
-      if (base.current.w === 0) base.current = { w: button.offsetWidth, h: button.offsetHeight }
+      // Tab sizes change once at the lg breakpoint: a strip on phones, a column
+      // on desktop. Re-base there so the pill never stretches after a resize.
+      const wide = window.matchMedia('(min-width: 1024px)').matches
+      if (base.current.w === 0 || base.current.wide !== wide) {
+        base.current = { w: button.offsetWidth, h: button.offsetHeight, wide }
+      }
       setPill({
         x: button.offsetLeft,
         y: button.offsetTop,

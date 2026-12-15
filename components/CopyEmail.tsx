@@ -8,7 +8,21 @@ export function CopyEmail({ email }: { email: string }) {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(email)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email)
+      } else {
+        // Older browsers and plain-http origins have no async clipboard.
+        const field = document.createElement('textarea')
+        field.value = email
+        field.setAttribute('readonly', '')
+        field.style.position = 'fixed'
+        field.style.opacity = '0'
+        document.body.appendChild(field)
+        field.select()
+        const ok = document.execCommand('copy')
+        field.remove()
+        if (!ok) throw new Error('copy rejected')
+      }
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch {

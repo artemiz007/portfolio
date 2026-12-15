@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 
 import { scopes, site, timelines } from '@/lib/site'
 
@@ -11,26 +11,44 @@ export function EnquiryForm() {
   const [timeline, setTimeline] = useState<string>(timelines[0])
   const [brief, setBrief] = useState('')
   const [error, setError] = useState('')
+  const [errorField, setErrorField] = useState<'name' | 'email' | null>(null)
   const [sent, setSent] = useState(false)
+  const nameRef = useRef<HTMLInputElement | null>(null)
+  const emailRef = useRef<HTMLInputElement | null>(null)
 
   const ids = {
     name: useId(),
     email: useId(),
     scope: useId(),
     brief: useId(),
+    error: useId(),
+  }
+
+  // Clear a field's error as soon as the reader edits it, so a fixed value
+  // never sits next to a stale message.
+  function clearErrorFor(field: 'name' | 'email') {
+    if (errorField === field) {
+      setError('')
+      setErrorField(null)
+    }
   }
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!name.trim()) {
       setError('Add your name so I know who I am replying to.')
+      setErrorField('name')
+      nameRef.current?.focus()
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError('Add an email address I can reply to.')
+      setErrorField('email')
+      emailRef.current?.focus()
       return
     }
     setError('')
+    setErrorField(null)
 
     const subject = `Project enquiry — ${scope}`
     const body = [
@@ -57,9 +75,15 @@ export function EnquiryForm() {
             id={ids.name}
             name="name"
             value={name}
-            onChange={(event) => setName(event.target.value)}
+            ref={nameRef}
+            onChange={(event) => {
+              setName(event.target.value)
+              clearErrorFor('name')
+            }}
+            aria-invalid={errorField === 'name' || undefined}
+            aria-describedby={errorField === 'name' ? ids.error : undefined}
             autoComplete="name"
-            className="mt-2 min-h-12 w-full rounded-control border border-line bg-canvas px-3 text-[15px] outline-none transition-colors focus:border-ink"
+            className="mt-2 min-h-12 w-full rounded-control border border-line bg-canvas px-3 text-[15px] outline-none transition-colors focus:border-ink aria-invalid:border-expiry"
             placeholder="Your name"
           />
         </div>
@@ -72,9 +96,15 @@ export function EnquiryForm() {
             name="email"
             type="email"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            ref={emailRef}
+            onChange={(event) => {
+              setEmail(event.target.value)
+              clearErrorFor('email')
+            }}
+            aria-invalid={errorField === 'email' || undefined}
+            aria-describedby={errorField === 'email' ? ids.error : undefined}
             autoComplete="email"
-            className="mt-2 min-h-12 w-full rounded-control border border-line bg-canvas px-3 text-[15px] outline-none transition-colors focus:border-ink"
+            className="mt-2 min-h-12 w-full rounded-control border border-line bg-canvas px-3 text-[15px] outline-none transition-colors focus:border-ink aria-invalid:border-expiry"
             placeholder="you@company.com"
           />
         </div>
@@ -142,7 +172,7 @@ export function EnquiryForm() {
       </div>
 
       {error ? (
-        <p role="alert" className="mt-3 text-[12.5px] text-expiry">
+        <p id={ids.error} role="alert" className="mt-3 text-[12.5px] text-expiry">
           {error}
         </p>
       ) : null}

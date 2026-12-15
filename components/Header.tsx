@@ -14,7 +14,7 @@ function useDubaiTime() {
         timeZone: site.timezone,
         hour: '2-digit',
         minute: '2-digit',
-        hour12: false,
+        hourCycle: 'h23',
       }).format(new Date())
     setTime(format())
     const id = window.setInterval(() => setTime(format()), 30_000)
@@ -114,7 +114,7 @@ export function Header() {
       <div className="mx-auto flex h-14 max-w-[1320px] items-center gap-4 px-5 sm:px-8 lg:px-12">
         <a href="#top" className="press flex min-h-11 items-center gap-2 rounded-[6px] px-1">
           <span className="display text-[15px] font-medium tracking-tight">{site.name}</span>
-          <span className="flex items-center" aria-label={site.availability} title={site.availability}>
+          <span className="flex items-center" role="img" aria-label={site.availability} title={site.availability}>
             <span aria-hidden className="size-1.5 rounded-full bg-healthy" />
           </span>
         </a>
