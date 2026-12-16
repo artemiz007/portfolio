@@ -22,8 +22,15 @@ export type CaptureSource = string | null;
  */
 export const CAPTURE_REVISION = "2026-12-16";
 
+/**
+ * Quoted at build time. A static export on a project site serves the captures
+ * under the same sub-path as the rest of the app, and `next/image` with
+ * `unoptimized` does not add that prefix itself.
+ */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export function captureUrl(path: CaptureSource) {
-  return path ? `${path}?v=${CAPTURE_REVISION}` : null;
+  return path ? `${BASE_PATH}${path}?v=${CAPTURE_REVISION}` : null;
 }
 
 export type LensDef = {
