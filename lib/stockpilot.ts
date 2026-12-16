@@ -108,9 +108,9 @@ export const LENSES: LensDef[] = [
     kicker: "Engineering lens",
     title: "A live product, not a concept board.",
     summary:
-      "The public site runs on Next.js and carries one product truth from first screen to trial signup. Inventory data stays behind authentication, so this explorer shows public captures only.",
+      "StockPilot AI runs on Next.js 16, React 19, TypeScript 5.7, and Tailwind CSS v4. The public site carries one product truth from first screen to trial signup. Inventory data stays behind authentication, so this explorer shows public captures only.",
     points: [
-      "Next.js public build with a complete route from product promise to trial account creation.",
+      "Next.js 16 and React 19 public build in TypeScript 5.7, styled with Tailwind CSS v4, with a complete route from product promise to trial account creation.",
       "Layouts are checked at 1440 px and 390 px with real browser captures.",
       "Signed-in workspaces stay out unless captured with authorised access.",
     ],

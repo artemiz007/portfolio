@@ -95,9 +95,16 @@ function reveal(delay: number) {
 function AmbientBackground() {
   return (
     <div aria-hidden="true" className="ambient">
+      <div className="ambient-grid" />
       <span className="ambient-glow ambient-glow-a" />
       <span className="ambient-glow ambient-glow-b" />
       <span className="ambient-glow ambient-glow-c" />
+      <div className="ambient-rings">
+        <span />
+        <span />
+        <span />
+      </div>
+      <span className="ambient-diamond" />
     </div>
   );
 }
@@ -308,7 +315,9 @@ export default function HomePage() {
                     across 30-, 14-, 7-, 3-, and 0-day windows, flags low stock,
                     and keeps every movement on an immutable batch ledger. Its
                     read-only AI assistant answers questions from live stock
-                    data; people still make every stock change.
+                    data; people still make every stock change. It is built
+                    with Next.js 16, React 19, TypeScript 5.7, and Tailwind CSS
+                    v4.
                   </p>
 
                   <dl className="mt-6 grid grid-cols-2 gap-px border border-line bg-line text-sm">

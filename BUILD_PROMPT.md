@@ -39,6 +39,7 @@ Copy the block below into a coding agent when rebuilding or upgrading this portf
 >    - Keeps every movement on an immutable batch ledger.
 >    - Sends WhatsApp and email digests.
 >    - Offers a 14-day trial with no card required.
+>    - Is built with Next.js 16, React 19, TypeScript 5.7, and Tailwind CSS v4.
 >    Never claim a feature is shipped unless the live build or a real capture shows it.
 > 5. **How We Can Work Together** — three high-signal cards or rows placed before the contact form: **Brand & Visual Systems**, **Product UX & Workflows**, and **Responsive Web Engineering**. Each card states who it is for, what the client gets, and how the collaboration runs. Close with a short scope-and-fit note and a contact link.
 > 6. **Contact** — a short invitation, direct email link, Dubai/remote working note, and a contact form. The form has no backend: it opens a prefilled `mailto:` draft, says clearly that nothing is stored or sent until the visitor presses send in their email app, and shows a fallback email link after submit. Never show a fake success message.
