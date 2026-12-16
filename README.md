@@ -17,15 +17,23 @@ npm run lint
 
 ## Deploy
 
-The workflow sets two variables that turn the normal build into a static export
-for a sub-path host:
+The workflow sets three variables that turn the normal build into a static
+export for a sub-path host:
 
 - `NEXT_STATIC_EXPORT=1` — asks `next.config.ts` for `output: 'export'` and
   serves the captures without an image optimiser.
 - `NEXT_PUBLIC_BASE_PATH=/portfolio` — prefixes every asset URL, including the
   captures, so the project site resolves them under its path.
+- `NEXT_PUBLIC_SITE_URL=https://artemiz007.github.io/portfolio` — the absolute
+  base for Open Graph and Twitter share URLs, including `og.png`.
 
-To host at a root domain instead, drop both variables and build as usual.
+To host at a root domain instead, drop the first two variables, set
+`NEXT_PUBLIC_SITE_URL` to that domain, and build as usual.
+
+## Share image
+
+`public/og.png` is a 1200×630 image in the site style. Re-render it with
+`npm run og` after changing the headline or the palette.
 
 ## Where things live
 
@@ -42,6 +50,7 @@ To host at a root domain instead, drop both variables and build as usual.
 - `scripts/capture-stockpilot.mjs` — Playwright capture workflow. Run
   `npm run capture`, then bump `CAPTURE_REVISION` in `lib/stockpilot.ts` and
   `images.localPatterns[0].search` in `next.config.ts` together.
+- `scripts/make-og-image.mjs` — renders `public/og.png`.
 - `BUILD_PROMPT.md` — standalone build prompt, execution plan, capture
   workflow, design notes and acceptance checklist.
 

@@ -222,6 +222,66 @@
     outline-offset: 1px;
     background: #fffdf9;
   }
+
+  /* Faint architectural grid and slow-drifting accent glows behind the page.
+     Only transform and opacity move. Reduced motion leaves it still. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(23 32 29 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 32 29 / 0.045) 1px, transparent 1px);
+    background-size: 96px 96px;
+    background-position: center top;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 8%,
+      #000 92%,
+      transparent 100%
+    );
+  }
+
+  .ambient-glow {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      rgb(13 92 73 / 0.14),
+      rgb(13 92 73 / 0.05) 45%,
+      transparent 72%
+    );
+    will-change: transform;
+  }
+
+  .ambient-glow-a {
+    top: -14rem;
+    right: -12rem;
+    width: 48rem;
+    height: 48rem;
+    animation: ambient-drift-a 30s var(--ease-swiss) infinite alternate;
+  }
+
+  .ambient-glow-b {
+    top: 32vh;
+    left: -18rem;
+    width: 44rem;
+    height: 44rem;
+    opacity: 0.8;
+    animation: ambient-drift-b 36s var(--ease-swiss) infinite alternate;
+  }
+
+  .ambient-glow-c {
+    right: -12rem;
+    bottom: -18rem;
+    width: 42rem;
+    height: 42rem;
+    opacity: 0.7;
+    animation: ambient-drift-c 33s var(--ease-swiss) infinite alternate;
+  }
 }
 
 @layer utilities {
@@ -256,6 +316,40 @@
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ambient-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-5rem, 4rem, 0) scale(1.1);
+  }
+}
+
+@keyframes ambient-drift-b {
+  from {
+    transform: translate3d(0, -2rem, 0) scale(1.04);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: translate3d(7rem, 3rem, 0) scale(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ambient-drift-c {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+
+  to {
+    transform: translate3d(-7rem, -5rem, 0) scale(1.12);
+    opacity: 0.9;
   }
 }
 

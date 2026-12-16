@@ -35,6 +35,7 @@ jobs:
         env:
           NEXT_STATIC_EXPORT: '1'
           NEXT_PUBLIC_BASE_PATH: /portfolio
+          NEXT_PUBLIC_SITE_URL: https://artemiz007.github.io/portfolio
 
       - uses: actions/configure-pages@v5
 

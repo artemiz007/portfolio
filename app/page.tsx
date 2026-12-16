@@ -92,13 +92,24 @@ function reveal(delay: number) {
   return { "--reveal-delay": `${delay}ms` } as CSSProperties;
 }
 
+function AmbientBackground() {
+  return (
+    <div aria-hidden="true" className="ambient">
+      <span className="ambient-glow ambient-glow-a" />
+      <span className="ambient-glow ambient-glow-b" />
+      <span className="ambient-glow ambient-glow-c" />
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
     <>
+      <AmbientBackground />
       <ScrollProgress />
       <SiteHeader />
 
-      <main id="main">
+      <main id="main" className="relative z-10">
         <section id="top" aria-labelledby="hero-title" className="border-b border-line">
           <div className="shell flex min-h-[calc(100svh-4rem)] flex-col justify-center py-12 lg:min-h-[calc(100svh-5rem)] lg:py-16">
             <div className="grid grid-cols-4 gap-x-4 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-6">
@@ -488,7 +499,9 @@ export default function HomePage() {
         </section>
       </main>
 
-      <SiteFooter />
+      <div className="relative z-10">
+        <SiteFooter />
+      </div>
     </>
   );
 }
