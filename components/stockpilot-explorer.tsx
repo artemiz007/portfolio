@@ -66,7 +66,7 @@ function CapturePending({
     <div
       role="img"
       aria-label={`Capture pending for ${state.label}, ${meta.label.toLowerCase()} view`}
-      className="flex flex-col justify-between border border-dashed border-ink/30 bg-stone p-5 sm:p-6"
+      className="flex flex-col justify-between rounded-2xl border border-dashed border-ink/25 bg-white/40 p-5 backdrop-blur-md sm:p-6"
       style={{ aspectRatio: `${meta.width} / ${meta.height}` }}
     >
       <div>
@@ -124,9 +124,9 @@ export function StockPilotExplorer() {
   return (
     <section
       aria-label="StockPilot AI product explorer"
-      className="overflow-hidden border border-line bg-paper"
+      className="glass overflow-hidden rounded-[2rem]"
     >
-      <div className="border-b border-line p-5 sm:p-8">
+      <div className="border-b border-ink/10 p-5 sm:p-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <SlidingTabs
             tabs={LENS_TABS}
@@ -160,7 +160,7 @@ export function StockPilotExplorer() {
             </p>
           </div>
 
-          <ul className="grid min-w-0 grid-cols-1 content-start gap-2.5 lg:col-span-5 lg:border-l lg:border-line lg:pl-6">
+          <ul className="grid min-w-0 grid-cols-1 content-start gap-2.5 lg:col-span-5 lg:border-l lg:border-ink/10 lg:pl-6">
             {lens.points.map((point) => (
               <li
                 key={point}
@@ -174,7 +174,7 @@ export function StockPilotExplorer() {
         </div>
       </div>
 
-      <div className="border-b border-line px-5 py-4 sm:px-8">
+      <div className="border-b border-ink/10 px-5 py-4 sm:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <p className="eyebrow shrink-0">Product state</p>
           <SlidingTabs
@@ -187,7 +187,7 @@ export function StockPilotExplorer() {
         </div>
       </div>
 
-      <div className="bg-stone-deep/70 px-4 py-5 sm:px-8 sm:py-8">
+      <div className="bg-white/25 px-4 py-5 sm:px-8 sm:py-8">
         <div className="mb-4 flex items-center justify-between gap-4">
           <p className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-soft">
             <span
@@ -258,7 +258,7 @@ export function StockPilotExplorer() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 border-t border-line p-5 sm:p-8 lg:grid-cols-12 lg:items-end lg:gap-x-6">
+      <div className="grid grid-cols-1 gap-4 border-t border-ink/10 p-5 sm:p-8 lg:grid-cols-12 lg:items-end lg:gap-x-6">
         <div className="lg:col-span-5">
           <p className="eyebrow tabular-nums">
             State {pad(stateNumber + 1)}

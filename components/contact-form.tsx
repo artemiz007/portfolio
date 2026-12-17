@@ -40,9 +40,9 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       aria-describedby={`${uid}-note`}
-      className="border border-line bg-paper p-5 sm:p-8 lg:p-10"
+      className="glass rounded-[2rem] p-5 sm:p-8 lg:p-10"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-line pb-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-ink/10 pb-5">
         <h3 className="font-serif text-[1.9rem] leading-none tracking-[-0.02em] text-ink sm:text-[2.2rem]">
           Tell me what you’re building.
         </h3>
@@ -142,7 +142,7 @@ export function ContactForm() {
 
       <div role="status" aria-live="polite">
         {opened ? (
-          <p className="mt-5 border-l-2 border-accent bg-accent-soft px-4 py-3 text-sm leading-relaxed text-ink">
+          <p className="glass-tile mt-5 rounded-2xl border-l-2 border-l-accent px-4 py-3 text-sm leading-relaxed text-ink">
             Your email app should open with the message ready to send. If it
             does not, email{" "}
             <a

@@ -95,16 +95,12 @@ function reveal(delay: number) {
 function AmbientBackground() {
   return (
     <div aria-hidden="true" className="ambient">
+      <span className="liquid liquid-a" />
+      <span className="liquid liquid-b" />
+      <span className="liquid liquid-c" />
+      <span className="liquid liquid-d" />
+      <span className="liquid liquid-e" />
       <div className="ambient-grid" />
-      <span className="ambient-glow ambient-glow-a" />
-      <span className="ambient-glow ambient-glow-b" />
-      <span className="ambient-glow ambient-glow-c" />
-      <div className="ambient-rings">
-        <span />
-        <span />
-        <span />
-      </div>
-      <span className="ambient-diamond" />
     </div>
   );
 }
@@ -117,7 +113,7 @@ export default function HomePage() {
       <SiteHeader />
 
       <main id="main" className="relative z-10">
-        <section id="top" aria-labelledby="hero-title" className="border-b border-line">
+        <section id="top" aria-labelledby="hero-title" className="border-b border-ink/10">
           <div className="shell flex min-h-[calc(100svh-4rem)] flex-col justify-center py-12 lg:min-h-[calc(100svh-5rem)] lg:py-16">
             <div className="grid grid-cols-4 gap-x-4 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-6">
               <div className="col-span-4 min-w-0 md:col-span-8 lg:col-span-8">
@@ -168,7 +164,7 @@ export default function HomePage() {
 
               <aside
                 aria-label="Practice at a glance"
-                className="hero-reveal col-span-4 mt-12 min-w-0 border-t border-ink/25 pt-4 md:col-span-8 lg:col-span-3 lg:col-start-10 lg:mt-0 lg:self-end"
+                className="hero-reveal glass col-span-4 mt-12 min-w-0 rounded-[1.75rem] p-5 md:col-span-8 lg:col-span-3 lg:col-start-10 lg:mt-0 lg:self-end lg:p-6"
                 style={reveal(160)}
               >
                 <p className="eyebrow">Practice</p>
@@ -176,7 +172,7 @@ export default function HomePage() {
                   {PRACTICE_LINES.map((line, index) => (
                     <li
                       key={line}
-                      className="flex gap-3 border-b border-line/80 py-3 text-sm leading-snug text-ink-soft last:border-b-0"
+                      className="flex gap-3 border-b border-ink/10 py-3 text-sm leading-snug text-ink-soft last:border-b-0"
                     >
                       <span className="font-mono text-[0.68rem] tabular-nums leading-5 text-accent">
                         0{index + 1}
@@ -200,7 +196,7 @@ export default function HomePage() {
         <section
           id="origin"
           aria-labelledby="origin-title"
-          className="scroll-mt-20 border-b border-line py-20 sm:py-24 lg:py-32"
+          className="scroll-mt-20 border-b border-ink/10 py-20 sm:py-24 lg:py-32"
         >
           <div className="shell grid grid-cols-4 gap-x-4 gap-y-8 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-6">
             <div className="col-span-4 md:col-span-8 lg:col-span-3">
@@ -212,7 +208,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="col-span-4 min-w-0 md:col-span-8 lg:col-span-9">
+            <div className="glass col-span-4 min-w-0 rounded-[2rem] p-6 sm:p-8 md:col-span-8 lg:col-span-9 lg:p-10">
               <h2
                 id="origin-title"
                 className="max-w-[21ch] font-serif text-[clamp(2.5rem,5.5vw,5.2rem)] leading-[0.98] tracking-[-0.03em] text-ink"
@@ -255,11 +251,11 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[2px] border border-line bg-line sm:grid-cols-3">
+              <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {PRINCIPLES.map((principle, index) => (
                   <li
                     key={principle.label}
-                    className="bg-paper p-5 sm:p-6"
+                    className="glass-tile rounded-2xl p-5 sm:p-6"
                   >
                     <p className="eyebrow tabular-nums">
                       <span className="text-accent">0{index + 1}</span> /{" "}
@@ -281,7 +277,7 @@ export default function HomePage() {
         <section
           id="work"
           aria-labelledby="work-title"
-          className="scroll-mt-20 border-b border-line bg-stone-deep/35 py-20 sm:py-24 lg:py-32"
+          className="scroll-mt-20 border-b border-ink/10 py-20 sm:py-24 lg:py-32"
         >
           <div className="shell grid grid-cols-4 gap-x-4 gap-y-8 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-6">
             <div className="col-span-4 md:col-span-8 lg:col-span-3">
@@ -320,14 +316,14 @@ export default function HomePage() {
                     v4.
                   </p>
 
-                  <dl className="mt-6 grid grid-cols-2 gap-px border border-line bg-line text-sm">
-                    <div className="min-w-0 bg-paper p-4">
+                  <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
+                    <div className="glass-tile min-w-0 rounded-2xl p-4">
                       <dt className="eyebrow">Role</dt>
                       <dd className="mt-2 leading-relaxed text-ink">
                         Brand, product design, web build
                       </dd>
                     </div>
-                    <div className="min-w-0 bg-paper p-4">
+                    <div className="glass-tile min-w-0 rounded-2xl p-4">
                       <dt className="eyebrow">Status</dt>
                       <dd className="mt-2 leading-relaxed text-ink">
                         Live at stockpilotai.trade
@@ -357,7 +353,7 @@ export default function HomePage() {
         <section
           id="services"
           aria-labelledby="services-title"
-          className="scroll-mt-20 border-b border-line py-20 sm:py-24 lg:py-32"
+          className="scroll-mt-20 border-b border-ink/10 py-20 sm:py-24 lg:py-32"
         >
           <div className="shell grid grid-cols-4 gap-x-4 gap-y-8 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-6">
             <div className="col-span-4 md:col-span-8 lg:col-span-3">
@@ -382,19 +378,19 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <ul className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[2px] border border-line bg-line lg:mt-12 lg:grid-cols-3">
+              <ul className="mt-10 grid grid-cols-1 gap-5 lg:mt-12 lg:grid-cols-3">
                 {SERVICES.map((service) => {
                   const Icon = service.icon;
 
                   return (
                     <li
                       key={service.code}
-                      className="flex min-w-0 flex-col bg-paper p-6 sm:p-7 xl:p-8"
+                      className="glass flex min-w-0 flex-col rounded-[1.75rem] p-6 sm:p-7 xl:p-8"
                     >
                       <div className="flex items-start justify-between gap-4">
                         <span
                           aria-hidden="true"
-                          className="grid size-11 place-items-center rounded-full border border-line bg-stone text-accent"
+                          className="glass-tile grid size-11 place-items-center rounded-2xl text-accent"
                         >
                           <Icon className="size-5 shrink-0" />
                         </span>
@@ -410,7 +406,7 @@ export default function HomePage() {
                         {service.description}
                       </p>
 
-                      <div className="mt-7 border-t border-line pt-5">
+                      <div className="mt-7 border-t border-ink/10 pt-5">
                         <p className="eyebrow">What you get</p>
                         <ul className="mt-3 space-y-2.5">
                           {service.deliverables.map((item) => (
@@ -436,7 +432,7 @@ export default function HomePage() {
                 })}
               </ul>
 
-              <div className="mt-8 grid grid-cols-1 gap-4 border-t border-ink/20 pt-6 lg:grid-cols-12 lg:items-center lg:gap-x-6">
+              <div className="mt-8 grid grid-cols-1 gap-4 border-t border-ink/10 pt-6 lg:grid-cols-12 lg:items-center lg:gap-x-6">
                 <p className="max-w-[68ch] text-sm leading-[1.75] text-muted lg:col-span-8">
                   Every project starts with a short fit conversation. I scope
                   the work, confirm what is included, and agree on checkpoints
@@ -487,7 +483,7 @@ export default function HomePage() {
                 <ArrowUpRight className="size-[0.85em] shrink-0" />
               </a>
 
-              <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-6 text-sm">
+              <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-ink/10 pt-6 text-sm">
                 <div>
                   <dt className="eyebrow">Based in</dt>
                   <dd className="mt-2 leading-relaxed text-ink">Dubai, UAE</dd>

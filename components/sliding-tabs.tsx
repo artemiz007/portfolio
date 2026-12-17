@@ -105,14 +105,16 @@ export function SlidingTabs({
       aria-label={label}
       className={`relative ${
         isPill
-          ? "inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-[3px] border border-line bg-stone p-1"
-          : "flex w-full flex-wrap items-center gap-x-6 border-b border-line/80"
+          ? "inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-full border border-white/70 bg-white/40 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_0_0_1px_rgba(23,32,29,0.04)] backdrop-blur-xl"
+          : "flex w-full flex-wrap items-center gap-x-6 border-b border-ink/15"
       } ${className}`}
     >
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute left-0 top-0 z-0 transition-[transform,opacity] duration-[360ms] ease-swiss will-change-transform ${
-          isPill ? "rounded-[2px] bg-accent" : "rounded-full bg-accent"
+          isPill
+            ? "rounded-full bg-[linear-gradient(180deg,#1b866c,#0d5c49_55%,#084333)] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_14px_-6px_rgba(13,92,73,0.65)]"
+            : "rounded-full bg-accent"
         } ${box ? "opacity-100" : "opacity-0"}`}
         style={indicatorStyle}
       />
@@ -130,7 +132,7 @@ export function SlidingTabs({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(tab.id)}
-            className={`relative z-10 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[2px] text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+            className={`relative z-10 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
               isPill ? "px-3.5 sm:px-4" : "px-0.5 pb-2.5 pt-2"
             } ${
               active

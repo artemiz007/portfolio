@@ -9,8 +9,9 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink text-stone">
-      <div className="shell py-14 lg:py-20">
+    <footer className="px-3 pb-3 text-stone sm:px-5 sm:pb-5">
+      <div className="mx-auto w-full max-w-[1440px] rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgba(37,48,44,0.95),rgba(14,21,19,0.97))] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_24px_60px_-30px_rgba(14,21,19,0.7)] backdrop-blur-2xl">
+        <div className="shell py-14 lg:py-20">
         <div className="grid grid-cols-4 gap-x-4 gap-y-10 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-6">
           <div className="col-span-4 md:col-span-4 lg:col-span-7">
             <a
@@ -20,7 +21,7 @@ export function SiteFooter() {
             >
               <span
                 aria-hidden="true"
-                className="grid size-9 place-items-center rounded-[2px] bg-stone pb-0.5 font-serif text-[1.45rem] leading-none text-ink"
+                className="grid size-9 place-items-center rounded-[0.7rem] bg-[linear-gradient(160deg,#fbf8f2,#e2dccf)] pb-0.5 font-serif text-[1.45rem] leading-none text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
               >
                 G
               </span>
@@ -85,6 +86,7 @@ export function SiteFooter() {
             Dubai, UAE <span aria-hidden="true">·</span>{" "}
             <span className="tabular-nums">UTC+4</span>
           </p>
+        </div>
         </div>
       </div>
     </footer>

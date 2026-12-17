@@ -26,8 +26,8 @@
   }
 
   html {
-    scroll-padding-top: 5.5rem;
-    background: var(--color-stone);
+    scroll-padding-top: 6.5rem;
+    background: #eef2ef;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -39,7 +39,10 @@
   body {
     min-height: 100svh;
     overflow-x: clip;
-    background: var(--color-stone);
+    background:
+      radial-gradient(120% 80% at 50% 0%, #f3f4ef 0%, transparent 60%),
+      linear-gradient(180deg, #ecf2ef 0%, #f4efe8 100%);
+    background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -100,15 +103,48 @@
     color: var(--color-muted);
   }
 
+  /* iOS-style liquid glass surface. A white translucent gradient with a
+     blur + saturation boost behind it, a bright outer edge and an inset
+     top highlight that reads like light catching the glass. */
+  .glass {
+    position: relative;
+    border: 1px solid rgb(255 255 255 / 0.65);
+    background: linear-gradient(
+      155deg,
+      rgb(255 255 255 / 0.72) 0%,
+      rgb(255 255 255 / 0.44) 48%,
+      rgb(255 255 255 / 0.58) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.85),
+      inset 0 -1px 0 0 rgb(255 255 255 / 0.25),
+      0 20px 50px -24px rgb(23 32 29 / 0.28),
+      0 2px 8px -2px rgb(23 32 29 / 0.08);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  /* Inner tile for cards that sit on a glass panel. No second blur, so it
+     stays light on the CPU. */
+  .glass-tile {
+    border: 1px solid rgb(255 255 255 / 0.6);
+    background: linear-gradient(
+      160deg,
+      rgb(255 255 255 / 0.62) 0%,
+      rgb(255 255 255 / 0.34) 100%
+    );
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.75);
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
     min-height: 2.875rem;
-    padding: 0.8rem 1.25rem;
+    padding: 0.8rem 1.4rem;
     border: 1px solid transparent;
-    border-radius: 2px;
+    border-radius: 9999px;
     font-size: 0.94rem;
     font-weight: 600;
     line-height: 1.2;
@@ -116,38 +152,65 @@
     text-decoration: none;
     transition:
       transform 240ms var(--ease-swiss),
-      opacity 240ms var(--ease-swiss);
+      opacity 240ms var(--ease-swiss),
+      box-shadow 240ms var(--ease-swiss),
+      background-color 240ms var(--ease-swiss);
   }
 
   .btn-primary {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    border-color: rgb(255 255 255 / 0.25);
+    background: linear-gradient(
+      180deg,
+      #1b866c 0%,
+      #0d5c49 52%,
+      #084333 100%
+    );
     color: var(--color-accent-ink);
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.35),
+      0 10px 24px -10px rgb(13 92 73 / 0.65),
+      0 2px 6px -1px rgb(9 69 53 / 0.35);
   }
 
   .btn-secondary {
-    background: transparent;
-    border-color: rgb(23 32 29 / 0.28);
+    border-color: rgb(255 255 255 / 0.7);
+    background: linear-gradient(
+      160deg,
+      rgb(255 255 255 / 0.72) 0%,
+      rgb(255 255 255 / 0.4) 100%
+    );
     color: var(--color-ink);
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.85),
+      0 10px 26px -16px rgb(23 32 29 / 0.3);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .btn-primary:hover {
-      background: var(--color-accent-deep);
-      border-color: var(--color-accent-deep);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--color-accent);
-      color: var(--color-accent);
-    }
-
     .btn:hover {
       transform: translate3d(0, -1px, 0);
     }
 
     .btn:active {
       transform: translate3d(0, 0, 0);
+    }
+
+    .btn-primary:hover {
+      box-shadow:
+        inset 0 1px 0 0 rgb(255 255 255 / 0.45),
+        0 14px 28px -10px rgb(13 92 73 / 0.72),
+        0 2px 6px -1px rgb(9 69 53 / 0.35);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgb(255 255 255 / 0.95);
+      color: var(--color-accent);
+      background: linear-gradient(
+        160deg,
+        rgb(255 255 255 / 0.85) 0%,
+        rgb(255 255 255 / 0.55) 100%
+      );
     }
 
     .link-arrow:hover .link-arrow-icon {
@@ -164,16 +227,22 @@
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+    padding-inline: 0.9rem;
+    border-radius: 9999px;
     font-size: 0.92rem;
     color: var(--color-ink-soft);
+    transition:
+      background-color 220ms var(--ease-swiss),
+      color 220ms var(--ease-swiss);
   }
 
   .nav-link::after {
     position: absolute;
-    right: 0;
+    right: 0.9rem;
     bottom: 0.5rem;
-    left: 0;
-    height: 1px;
+    left: 0.9rem;
+    height: 1.5px;
+    border-radius: 9999px;
     background: var(--color-accent);
     content: "";
     transform: scaleX(0);
@@ -186,6 +255,11 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+      background: rgb(255 255 255 / 0.55);
+      color: var(--color-ink);
+    }
+
     .nav-link:hover::after {
       transform: scaleX(1);
     }
@@ -195,14 +269,25 @@
     display: block;
     width: 100%;
     min-height: 2.875rem;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid var(--color-line);
-    border-radius: 2px;
-    background: var(--color-stone);
+    padding: 0.75rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.75);
+    border-radius: 1rem;
+    background: linear-gradient(
+      160deg,
+      rgb(255 255 255 / 0.72) 0%,
+      rgb(255 255 255 / 0.48) 100%
+    );
+    box-shadow:
+      inset 0 1px 2px 0 rgb(23 32 29 / 0.06),
+      inset 0 0 0 1px rgb(23 32 29 / 0.06);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.5;
+    transition:
+      border-color 200ms var(--ease-swiss),
+      box-shadow 200ms var(--ease-swiss),
+      background-color 200ms var(--ease-swiss);
   }
 
   .field::placeholder {
@@ -212,20 +297,20 @@
 
   @media (hover: hover) and (pointer: fine) {
     .field:hover {
-      border-color: #b8ac9a;
+      border-color: rgb(255 255 255 / 1);
+      background-color: rgb(255 255 255 / 0.6);
     }
   }
 
   .field:focus {
-    border-color: var(--color-accent);
+    border-color: rgb(255 255 255 / 1);
     outline: 2px solid var(--color-accent);
     outline-offset: 1px;
-    background: #fffdf9;
+    background-color: #fffdf9;
   }
 
-  /* Living blueprint backdrop: a drifting architectural grid, bold emerald
-     glows and pulsing radar rings behind the page. Only transform and opacity
-     move. Reduced motion leaves it still. */
+  /* Liquid backdrop: soft drifting colour blobs behind a faint grid. The
+     blobs only move with transform. Reduced motion leaves them still. */
   .ambient {
     position: fixed;
     inset: 0;
@@ -236,129 +321,102 @@
 
   .ambient-grid {
     position: absolute;
-    inset: -12rem;
+    inset: -8rem;
     background-image:
-      linear-gradient(to right, rgb(23 32 29 / 0.085) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(23 32 29 / 0.085) 1px, transparent 1px),
-      linear-gradient(to right, rgb(13 92 73 / 0.18) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(13 92 73 / 0.18) 1px, transparent 1px);
+      linear-gradient(to right, rgb(23 32 29 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 32 29 / 0.05) 1px, transparent 1px),
+      linear-gradient(to right, rgb(13 92 73 / 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(13 92 73 / 0.09) 1px, transparent 1px);
     background-size:
       64px 64px,
       64px 64px,
       320px 320px,
       320px 320px;
-    background-position:
-      0 0,
-      0 0,
-      0 0,
-      0 0;
-    animation: ambient-grid-drift 14s var(--ease-swiss) infinite alternate;
+    mask-image: radial-gradient(120% 90% at 50% 30%, black 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(120% 90% at 50% 30%, black 30%, transparent 85%);
+    animation: ambient-grid-drift 16s var(--ease-swiss) infinite alternate;
     will-change: transform;
   }
 
-  .ambient-glow {
+  .liquid {
     position: absolute;
-    border-radius: 9999px;
-    will-change: transform, opacity;
+    filter: blur(20px);
+    will-change: transform;
   }
 
-  .ambient-glow-a {
-    top: -20rem;
-    right: -16rem;
-    width: 64rem;
-    height: 64rem;
+  .liquid-a {
+    top: -16rem;
+    right: -12rem;
+    width: 46rem;
+    height: 46rem;
+    border-radius: 58% 42% 63% 37% / 48% 55% 45% 52%;
     background: radial-gradient(
-      closest-side,
-      rgb(13 92 73 / 0.4),
-      rgb(13 92 73 / 0.16) 48%,
+      65% 65% at 40% 38%,
+      rgb(72 200 160 / 0.8) 0%,
+      rgb(46 170 132 / 0.4) 48%,
       transparent 74%
     );
-    animation: ambient-drift-a 14s var(--ease-swiss) infinite alternate;
+    animation: liquid-turn-a 18s var(--ease-swiss) infinite alternate;
   }
 
-  .ambient-glow-b {
-    top: 26vh;
-    left: -24rem;
-    width: 60rem;
-    height: 60rem;
+  .liquid-b {
+    top: 18vh;
+    left: -18rem;
+    width: 44rem;
+    height: 44rem;
+    border-radius: 44% 56% 38% 62% / 55% 42% 58% 45%;
     background: radial-gradient(
-      closest-side,
-      rgb(13 92 73 / 0.35),
-      rgb(13 92 73 / 0.12) 50%,
+      65% 65% at 55% 45%,
+      rgb(150 206 245 / 0.78) 0%,
+      rgb(110 180 232 / 0.38) 50%,
       transparent 74%
     );
-    animation: ambient-drift-b 17s var(--ease-swiss) infinite alternate;
+    animation: liquid-turn-b 20s var(--ease-swiss) infinite alternate;
   }
 
-  .ambient-glow-c {
-    right: -16rem;
-    bottom: -24rem;
-    width: 58rem;
-    height: 58rem;
-    background: radial-gradient(
-      closest-side,
-      rgb(9 69 53 / 0.38),
-      rgb(13 92 73 / 0.14) 48%,
-      transparent 74%
-    );
-    animation: ambient-drift-c 15s var(--ease-swiss) infinite alternate;
-  }
-
-  .ambient-rings {
-    position: absolute;
-    top: -12rem;
+  .liquid-c {
     right: -14rem;
-    width: 58rem;
-    height: 58rem;
-    animation: ambient-rings-float 16s var(--ease-swiss) infinite alternate;
-    will-change: transform;
-  }
-
-  .ambient-rings span {
-    position: absolute;
-    border-radius: 9999px;
-    will-change: transform, opacity;
-  }
-
-  .ambient-rings span:nth-child(1) {
-    inset: 0;
-    border: 2px dashed rgb(13 92 73 / 0.45);
-    animation: ambient-pulse 7s var(--ease-swiss) infinite alternate;
-  }
-
-  .ambient-rings span:nth-child(2) {
-    inset: 8rem;
-    border: 1.5px solid rgb(13 92 73 / 0.4);
-    animation: ambient-pulse 9s var(--ease-swiss) 0.6s infinite alternate;
-  }
-
-  .ambient-rings span:nth-child(3) {
-    inset: 17rem;
-    border: 1.5px solid rgb(13 92 73 / 0.5);
+    bottom: -18rem;
+    width: 48rem;
+    height: 48rem;
+    border-radius: 52% 48% 60% 40% / 42% 58% 42% 58%;
     background: radial-gradient(
-      closest-side,
-      rgb(13 92 73 / 0.32),
-      rgb(13 92 73 / 0.08) 60%,
-      transparent 80%
+      65% 65% at 45% 50%,
+      rgb(247 188 138 / 0.78) 0%,
+      rgb(240 150 120 / 0.36) 48%,
+      transparent 74%
     );
-    animation: ambient-pulse 5.5s var(--ease-swiss) infinite alternate;
+    animation: liquid-turn-c 22s var(--ease-swiss) infinite alternate;
   }
 
-  .ambient-diamond {
-    position: absolute;
+  .liquid-d {
     bottom: 8vh;
-    left: -7rem;
-    width: 24rem;
-    height: 24rem;
-    border: 2px solid rgb(13 92 73 / 0.28);
-    border-radius: 2px;
-    background: linear-gradient(
-      135deg,
-      rgb(13 92 73 / 0.18),
-      transparent 65%
+    left: 18vw;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 60% 40% 46% 54% / 52% 48% 52% 48%;
+    background: radial-gradient(
+      65% 65% at 50% 50%,
+      rgb(38 150 118 / 0.55) 0%,
+      rgb(38 150 118 / 0.22) 50%,
+      transparent 74%
     );
-    animation: ambient-diamond-drift 13s var(--ease-swiss) infinite alternate;
-    will-change: transform;
+    animation: liquid-turn-d 19s var(--ease-swiss) infinite alternate;
+  }
+
+  .liquid-e {
+    top: 34vh;
+    right: 12vw;
+    width: 30rem;
+    height: 30rem;
+    border-radius: 48% 52% 42% 58% / 58% 44% 56% 42%;
+    background: radial-gradient(
+      65% 65% at 50% 50%,
+      rgb(248 226 140 / 0.66) 0%,
+      rgb(248 226 140 / 0.28) 50%,
+      transparent 74%
+    );
+    animation: liquid-turn-e 21s var(--ease-swiss) infinite alternate;
   }
 }
 
@@ -407,73 +465,53 @@
   }
 }
 
-@keyframes ambient-drift-a {
+@keyframes liquid-turn-a {
   from {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.75;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
   }
 
   to {
-    transform: translate3d(-12rem, 7rem, 0) scale(1.18);
-    opacity: 1;
+    transform: translate3d(-10rem, 6rem, 0) rotate(24deg) scale(1.12);
   }
 }
 
-@keyframes ambient-drift-b {
+@keyframes liquid-turn-b {
   from {
-    transform: translate3d(-3rem, -4rem, 0) scale(1.08);
-    opacity: 0.55;
+    transform: translate3d(-2rem, -3rem, 0) rotate(-8deg) scale(1.05);
   }
 
   to {
-    transform: translate3d(14rem, 5rem, 0) scale(1);
-    opacity: 0.95;
+    transform: translate3d(11rem, 5rem, 0) rotate(18deg) scale(1);
   }
 }
 
-@keyframes ambient-drift-c {
+@keyframes liquid-turn-c {
   from {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.55;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
   }
 
   to {
-    transform: translate3d(-14rem, -9rem, 0) scale(1.2);
-    opacity: 0.9;
+    transform: translate3d(-12rem, -8rem, 0) rotate(-20deg) scale(1.1);
   }
 }
 
-@keyframes ambient-rings-float {
+@keyframes liquid-turn-d {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) rotate(6deg) scale(1);
   }
 
   to {
-    transform: translate3d(-7rem, 6rem, 0);
+    transform: translate3d(8rem, -6rem, 0) rotate(-14deg) scale(1.15);
   }
 }
 
-@keyframes ambient-pulse {
+@keyframes liquid-turn-e {
   from {
-    transform: scale(0.9);
-    opacity: 0.45;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
   }
 
   to {
-    transform: scale(1.08);
-    opacity: 1;
-  }
-}
-
-@keyframes ambient-diamond-drift {
-  from {
-    transform: translate3d(0, 0, 0) rotate(18deg) scale(1);
-    opacity: 0.55;
-  }
-
-  to {
-    transform: translate3d(10rem, -7rem, 0) rotate(58deg) scale(1.12);
-    opacity: 1;
+    transform: translate3d(-6rem, 8rem, 0) rotate(22deg) scale(1.1);
   }
 }
 
