@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { ContactForm } from "@/components/contact-form";
 import {
   ArrowDown,
@@ -15,6 +16,7 @@ import { SiteHeader } from "@/components/site-header";
 import { StockPilotExplorer } from "@/components/stockpilot-explorer";
 
 const EMAIL = "gokulnandan007@gmail.com";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const PRACTICE_LINES = [
   "Brand systems with a point of view",
@@ -162,9 +164,25 @@ export default function HomePage() {
                 </div>
               </div>
 
+              <div className="col-span-4 mt-12 flex min-w-0 flex-col gap-4 md:col-span-8 lg:col-span-3 lg:col-start-10 lg:mt-0 lg:self-end">
+                <figure
+                  className="hero-reveal glass min-w-0 rounded-[2rem] p-2.5"
+                  style={reveal(140)}
+                >
+                  <Image
+                    src={`${BASE_PATH}/gokul.jpg`}
+                    alt="Portrait of Gokul Nandakumar"
+                    width={900}
+                    height={900}
+                    priority
+                    sizes="(min-width: 1024px) 22vw, (min-width: 768px) 60vw, 90vw"
+                    className="aspect-square w-full rounded-[1.55rem] object-cover"
+                  />
+                </figure>
+
               <aside
                 aria-label="Practice at a glance"
-                className="hero-reveal glass col-span-4 mt-12 min-w-0 rounded-[1.75rem] p-5 md:col-span-8 lg:col-span-3 lg:col-start-10 lg:mt-0 lg:self-end lg:p-6"
+                className="hero-reveal glass min-w-0 rounded-[1.75rem] p-5 lg:p-6"
                 style={reveal(160)}
               >
                 <p className="eyebrow">Practice</p>
@@ -189,6 +207,7 @@ export default function HomePage() {
                   <ArrowRight className="link-arrow-icon size-[1.05em] shrink-0" />
                 </a>
               </aside>
+              </div>
             </div>
           </div>
         </section>

@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
         pathname: `${basePath ?? ""}/captures/**`,
         search: "?v=2026-12-16",
       },
+      {
+        pathname: `${basePath ?? ""}/gokul.jpg`,
+      },
     ],
   },
 };
